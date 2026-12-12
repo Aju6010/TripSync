@@ -38,7 +38,7 @@ The tests use isolated in-memory profile and authentication databases plus mocke
 
 ## Seeded browser walkthrough
 
-1. Open the local app and sign in using a traveller credential from `README.md`.
+1. Open the local app and sign in with a development traveller account.
 2. Open **My trips → Monsoon in Munnar**. In the itinerary tab, open **Resolve a split**, enter two places and manual cost/time estimates, compare the single-place and visit-both plans, then open the group poll when at least two options are feasible. Add an itinerary idea and a reminder; confirm it appears in the in-app feed after it is due. Add a sample USD receipt, compare the dated reference rate with a manually entered rate, and check the INR balances and suggested settle-up. Also respond to the trip, invite a participant, extend the deadline, vote, add a discussion note and try the organiser lifecycle controls.
 3. Open **Groups → The Weekend Collective**. Invite a manual email and copy the expiring share link. Group members remain separate from trip responses.
 4. Open **Discover → Munnar**. Read the sample details, submit a review and check that it enters moderation.

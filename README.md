@@ -30,16 +30,16 @@ The public landing page takes visual inspiration from the [Triped Dribbble shot]
 
 On first run, TripSync creates `backend/data/tripsync.db` for trip/profile data and a separate `backend/data/auth.sqlite3` for account emails and password hashes. Demo accounts (development only):
 
-| Account | Email | Password |
-|---|---|---|
-| Traveller · Maya | `maya@tripsync.demo` | `TripSync2026!` |
-| Traveller · Rohan | `rohan@tripsync.demo` | `RohanTrip2026!` |
-| Traveller · Aisha | `aisha@tripsync.demo` | `AishaTrip2026!` |
-| Traveller · Kabir | `kabir@tripsync.demo` | `KabirTrip2026!` |
-| Property partner | `stay@tripsync.demo` | `TripSync2026!` |
-| Administrator | `admin@tripsync.demo` | `TripSync2026!` |
+| Account | Email |
+|---|---|
+| Traveller · Maya | `maya@tripsync.demo` |
+| Traveller · Rohan | `rohan@tripsync.demo` |
+| Traveller · Aisha | `aisha@tripsync.demo` |
+| Traveller · Kabir | `kabir@tripsync.demo` |
+| Property partner | `stay@tripsync.demo` |
+| Administrator | `admin@tripsync.demo` |
 
-The sign-in page contains only the standard email and password form; development credentials are documented here for local testing, not displayed in the app. Profile rows stay in `tripsync.db` so trip records can reference them; password hashes live only in `auth.sqlite3`. Do not use development accounts or default secrets in a public deployment.
+Choose **Create an account** on the sign-in page to register your own local traveller account. Profile rows stay in `tripsync.db` so trip records can reference them; password hashes live only in `auth.sqlite3`. Do not use development accounts or default secrets in a public deployment.
 
 ## Security and operations
 
