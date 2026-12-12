@@ -1,0 +1,132 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: tripsync
+      POSTGRES_USER: tripsync
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-compose-only-change-me}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tripsync -d tripsync"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  mongodb:
+    image: mongo:7
+    profiles: ["enterprise"]
+    environment:
+      MONGO_INITDB_DATABASE: tripsync
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: ["mongo-data:/data/db"]
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["redis-data:/data"]
+
+  kafka:
+    image: apache/kafka:4.3.2
+    profiles: ["enterprise"]
+    ports: ["127.0.0.1:9092:9092"]
+    volumes: ["kafka-data:/var/lib/kafka/data"]
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "kafka:29092", "--list"]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+
+  kafka-topics:
+    image: apache/kafka:4.3.2
+    profiles: ["enterprise"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        for topic in trip-events review-events property-events ai-agent-events; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic "$$topic" --partitions 3 --replication-factor 1
+        done
+
+  api:
+    build: .
+    environment:
+      APP_ENV: development
+      APP_SECRET: ${APP_SECRET:-local-compose-only-change-me}
+      DATABASE_URL: postgresql+psycopg://tripsync:${POSTGRES_PASSWORD:-local-compose-only-change-me}@postgres:5432/tripsync
+      AUTH_DATABASE_URL: sqlite:////srv/backend/data/auth.sqlite3
+      CORS_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
+      REDIS_URL: redis://redis:6379/0
+      MONGODB_URL: ${COMPOSE_MONGODB_URL:-}
+      KAFKA_BOOTSTRAP_SERVERS: ${COMPOSE_KAFKA_BOOTSTRAP_SERVERS:-}
+      PLACE_MODEL_ENABLED: ${PLACE_MODEL_ENABLED:-true}
+      PLACE_MODEL_DIR: /srv/place-model
+      CLAMD_HOST: ${CLAMD_HOST:-}
+      CLAMD_PORT: ${CLAMD_PORT:-3310}
+      EXPO_PUSH_ENABLED: ${EXPO_PUSH_ENABLED:-false}
+      EXPO_PUSH_ACCESS_TOKEN: ${EXPO_PUSH_ACCESS_TOKEN:-}
+      DOCUMENT_ENCRYPTION_KEYS: ${DOCUMENT_ENCRYPTION_KEYS:-}
+      DOCUMENT_ENCRYPTION_KEY: ${DOCUMENT_ENCRYPTION_KEY:-}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["api-data:/srv/backend/data", "./backend/data/place-model:/srv/place-model:ro"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  clamav:
+    image: clamav/clamav:1.4
+    profiles: ["uploads"]
+    volumes: ["clamav-db:/var/lib/clamav"]
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["observability"]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on: [api]
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    profiles: ["observability"]
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: ["grafana-data:/var/lib/grafana"]
+    depends_on: [prometheus]
+
+volumes:
+  api-data:
+  pg-data:
+  mongo-data:
+  redis-data:
+  kafka-data:
+  grafana-data:
+  clamav-db:

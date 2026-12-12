@@ -1,0 +1,44 @@
+{
+  "shell": "TripSync MFE Host Shell",
+  "version": "1.1.0",
+  "bff": {
+    "rest_base": "/api/v1",
+    "graphql_endpoint": "/graphql",
+    "sse_events": "/api/v1/events/stream",
+    "ws_notifications": "/api/v1/ws/notifications"
+  },
+  "remotes": [
+    {
+      "name": "places-ai-mfe",
+      "title": "AI Place Recommendation Agents",
+      "route": "concierge",
+      "entry": "/assets/mfe/places-ai-mfe.js",
+      "owner": "AI & Discovery Domain",
+      "capabilities": ["5-agent-pipeline", "scored-place-cards", "day-plan-synthesis", "nosql-run-history"]
+    },
+    {
+      "name": "trips-mfe",
+      "title": "Collaborative Trips & Split Planner",
+      "route": "trips",
+      "entry": "/assets/app.js#trips",
+      "owner": "Group Planning Domain",
+      "capabilities": ["trip-lifecycle", "polls", "split-decision-planner", "expenses-settlements"]
+    },
+    {
+      "name": "stays-partner-mfe",
+      "title": "Stays Search & Partner Portal",
+      "route": "stays",
+      "entry": "/assets/app.js#stays",
+      "owner": "Partner & Inventory Domain",
+      "capabilities": ["hard-filtered-search", "partner-offers", "enquiry-tracking"]
+    },
+    {
+      "name": "ops-observability-mfe",
+      "title": "Observability, Cache, NoSQL & CDC Events",
+      "route": "observability",
+      "entry": "/assets/mfe/ops-observability-mfe.js",
+      "owner": "Platform & SRE Domain",
+      "capabilities": ["live-metrics", "alert-evaluator", "cdc-sse-stream", "nosql-inspector", "legacy-java-acl"]
+    }
+  ]
+}

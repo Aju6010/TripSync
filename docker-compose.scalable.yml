@@ -1,0 +1,47 @@
+# Local integration topology; combine with docker-compose.yml and --profile enterprise.
+services:
+  auth-postgres:
+    image: postgres:16
+    profiles: ["enterprise"]
+    environment:
+      POSTGRES_DB: tripsync_auth
+      POSTGRES_USER: tripsync_auth
+      POSTGRES_PASSWORD: ${AUTH_POSTGRES_PASSWORD:-local-auth-only-change-me}
+    volumes: ["auth-pg-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tripsync_auth", "-d", "tripsync_auth"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  api:
+    environment:
+      AUTH_DATABASE_URL: postgresql+psycopg://tripsync_auth:${AUTH_POSTGRES_PASSWORD:-local-auth-only-change-me}@auth-postgres:5432/tripsync_auth
+      MONGODB_URL: mongodb://mongodb:27017/tripsync
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    depends_on:
+      auth-postgres:
+        condition: service_healthy
+      mongodb:
+        condition: service_started
+      kafka-topics:
+        condition: service_completed_successfully
+
+  outbox:
+    build: .
+    profiles: ["enterprise"]
+    command: ["python", "-m", "app.outbox_worker"]
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://tripsync:${POSTGRES_PASSWORD:-local-compose-only-change-me}@postgres:5432/tripsync
+      MONGODB_URL: mongodb://mongodb:27017/tripsync
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  auth-pg-data:

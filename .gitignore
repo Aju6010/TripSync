@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+backend/data/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+.expo/
+/mobile/dist/
+*.jks
+*.keystore
+*.p12
+*.p8

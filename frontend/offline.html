@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f09781">
+    <title>Offline travel vault — TripSync</title>
+    <link rel="stylesheet" href="/assets/styles.css?v=20261212-6">
+    <script defer src="/assets/offline-vault.js?v=20261212"></script>
+    <script defer src="/assets/offline-page.js?v=20261212-5"></script>
+  </head>
+  <body>
+    <main class="page utility-shell">
+      <a class="link-button utility-back" href="/">← Back to TripSync</a>
+      <header class="page-head">
+        <div class="page-head-copy">
+          <div class="eyebrow">Encrypted on this device</div>
+          <h1>Offline travel vault</h1>
+          <p class="page-subtitle">Keep your saved tickets and documents within reach, even without a connection.</p>
+        </div>
+        <div class="page-head-side stamp-only"><span class="page-stamp" aria-hidden="true">OFFLINE<span>TRIPSYNC</span></span></div>
+      </header>
+      <section class="card card-pad" aria-labelledby="vault-files">
+        <h2 id="vault-files">Saved on this device</h2>
+        <p class="page-subtitle">Each traveller must save their own copy while online. Use the passphrase you chose to unlock a file.</p>
+        <div class="callout blue" style="margin:16px 0">TripSync does not store your offline passphrase and cannot recover it. Keep it private. Removing a copy here does not delete the shared server file or copies on other devices.</div>
+        <div id="offline-files" class="grid"><p class="small-muted">Loading encrypted copies…</p></div>
+        <p id="offline-error" class="utility-status" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "TripSync",
+    "slug": "tripsync",
+    "version": "1.1.0",
+    "orientation": "default",
+    "platforms": ["ios", "android", "web"],
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-notifications"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tripsync.app"
+    },
+    "android": {
+      "package": "com.tripsync.app"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

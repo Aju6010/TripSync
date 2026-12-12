@@ -1,0 +1,58 @@
+groups:
+  - name: tripsync-slo-alerts
+    rules:
+      - alert: TripSyncFXFeedFailure
+        expr: increase(tripsync_fx_lookup_failures_total[15m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: A TripSync reference exchange-rate lookup failed
+      - alert: TripSyncApiDown
+        expr: up{job="tripsync-local"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: TripSync API is unreachable
+      - alert: TripSyncHighErrorRate
+        expr: rate(tripsync_http_errors_total[5m]) / clamp_min(rate(tripsync_http_requests_total[5m]), 1) > 0.05
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: TripSync HTTP 5xx error rate exceeded 5%
+      - alert: TripSyncHighLatencyP95
+        expr: tripsync_http_request_duration_p95_ms > 1200
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: TripSync API p95 latency exceeded 1200ms
+      - alert: TripSyncCacheMissSpike
+        expr: (tripsync_cache_hits_total / clamp_min(tripsync_cache_hits_total + tripsync_cache_misses_total, 1)) < 0.20
+        for: 5m
+        labels:
+          severity: info
+        annotations:
+          summary: TripSync cache hit rate dropped below 20%
+      - alert: TripSyncActiveAlertsFiring
+        expr: tripsync_active_alerts > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Internal TripSync SLO alert engine reported a firing rule
+      - alert: TripSyncOutboxDeliveryDelayed
+        expr: tripsync_outbox_oldest_pending_seconds > 30
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Committed TripSync events are awaiting delivery
+      - alert: TripSyncLiveConsumerNotReady
+        expr: tripsync_event_consumer_ready == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: A TripSync API instance is not assigned to the Kafka event stream

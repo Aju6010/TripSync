@@ -1,0 +1,17 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+sqlalchemy>=2.0,<3
+pydantic>=2.8,<3
+python-dotenv>=1,<2
+psycopg[binary]>=3.2,<4
+pymongo>=4.8,<5
+redis>=5,<7
+confluent-kafka>=2.6,<3
+python-multipart>=0.0.12,<1
+argon2-cffi>=23.1,<26
+alembic>=1.13,<2
+cryptography>=51.0.1,<52
+boto3>=1.35,<2
+numpy>=2,<3
+onnxruntime>=1.32,<2
+tokenizers>=0.22,<1
