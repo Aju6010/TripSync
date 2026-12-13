@@ -20,7 +20,7 @@ Use this guide when recording the required **Demonstration Video** (PowerPoint d
 3. Show **Trips & Split-Decision Planner**: open *Monsoon in Munnar* → Itinerary → Resolve a split. Schedule an item reminder, then check Notifications once due. Push requires a configured Expo project, a native build, and device opt-in.
 4. Show **Expense Splitter**: add a sample USD receipt, fetch a dated reference quote, and demonstrate how the reference can be replaced by the rate on the receipt. Balances and greedy settle-up suggestions are in INR; TripSync never sends payments.
 5. Show **Trip Document Vault** with a non-sensitive test PDF: upload privately, then upload a separate sample to the trip with the explicit sharing confirmation. Sign in as an accepted participant to show shared download access, then as an invited-only user to show access is denied. Pin the document offline on each device with a passphrase and open `/offline.html`. Explain that copies cannot be remotely recalled and real passport files should not be used in this local demo.
-6. Open **AI place agents**:
+6. Open **Plan with AI**:
    - Run `"Find a private pool villa in Munnar for 6 people under ₹8,000 per night"` (or `"Recommend nature and coffee places in Coorg for 4 friends in November"`).
    - Point out the **5-Agent Pipeline Visualizer** (timings per agent, Cache MISS -> run again to show Cache HIT!), **0–99 Match Score breakdowns**, **NoSQL Curated Hidden Gems**, and **Synthesized Day-by-Day Plan**.
 7. Open **System & MFE**:

@@ -36,6 +36,13 @@ The tests use isolated in-memory profile and authentication databases plus mocke
 - A live Frankfurter USD/INR request succeeded. Cache, alert, fallback and expense snapshot tests use mocked rates. ClamAV and S3 integration tests use test doubles; test the real services before deployment.
 - The service worker caches static assets and the offline page; private document responses are network-only. Offline copies require explicit per-device save and a separate passphrase. Production server copies require managed keys, a working scanner, and private storage; see `README.md` for setup and rotation.
 
+### Release check · 2026-12-13
+
+- The full release suite passed (51 Python tests, including the installed MiniLM encoder, and 3 Node tests). JavaScript syntax, Python compile, Ruff, Bandit and the local source scan passed. Expo type-checking and web, Android and iOS bundle exports passed.
+- Playwright/Chrome checks used isolated demo data at 320px and 1440px. They covered the **Plan with AI** signup flow and recommendations, group invitation acceptance in a separate session, live trip updates, itinerary suggestions and likes, scheduling reminders, split comparisons and voting, discussion, decimal USD expenses, budget estimates, destination comparisons, stay filters, review/report moderation, partner offers and listings, admin events, and health/OpenAPI/GraphQL checks. A synthetic PDF was uploaded, downloaded, then unlocked without a network connection; both downloads matched the original bytes.
+- During the browser pass, **Stays** filters were wired to the search form, **Resolve a split** was corrected to send both place names as text, and receipt and offer controls were corrected to accept cents.
+- Python dependency auditing found no known vulnerabilities. The Expo runtime-dependency audit reported 35 moderate findings and no high or critical findings. This pass did not exercise signed native installs, device push, or production services.
+
 ## Seeded browser walkthrough
 
 1. Open the local app and sign in with a development traveller account.
@@ -43,7 +50,7 @@ The tests use isolated in-memory profile and authentication databases plus mocke
 3. Open **Groups → The Weekend Collective**. Invite a manual email and copy the expiring share link. Group members remain separate from trip responses.
 4. Open **Discover → Munnar**. Read the sample details, submit a review and check that it enters moderation.
 5. Open **Stays**, try the destination, capacity, nightly-price and private-pool filters, inspect the sample partner listing and record an enquiry click. The result explicitly does not confirm availability or booking.
-6. Ask the concierge: `Find a private pool villa in Munnar for 6 people under ₹8,000 per night`. Press Enter to send; use Shift+Enter for a newline. Inspect exact-filter matches, source links, caveats and save one to a trip. With API keys configured, verify imported places and model explanations; without keys, confirm the UI reports local or cached mode. Then ask for a destination-unknown weekend and inspect estimate limitations.
+6. Open **Plan with AI** and ask: `Find a private pool villa in Munnar for 6 people under ₹8,000 per night`. Press Enter to send; use Shift+Enter for a newline. Inspect exact-filter matches, source links, caveats and save one to a trip. With API keys configured, verify imported places and model explanations; without keys, confirm the UI reports local or cached mode. Then ask for a destination-unknown weekend and inspect estimate limitations.
 7. Open **Budget planner**. Change group size, month and one cost assumption; compare 2–5 destinations.
 8. Use only a non-sensitive test PDF/image in **Document vault**. Upload one privately and a separate one to a trip with explicit sharing consent. Confirm accepted members can access it and invited-only/declined users cannot; only the uploader can delete it. Save a copy encrypted offline on a device, then open `/offline.html` and unlock it with the passphrase. A file with mismatched content and MIME type should be rejected. Never test with a real passport or insurance document in this local build.
 9. Open **Notifications**, mark an item read and mark all read.

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'tripsync-shell-v8';
+const CACHE_NAME = 'tripsync-shell-v9';
 const APP_SHELL = [
   '/',
   '/offline.html',
-  '/assets/styles.css?v=20261212-6',
-  '/assets/landing.css?v=20261212-6',
-  '/assets/app.js?v=20261213',
+  '/assets/styles.css?v=20261213-3',
+  '/assets/landing.css?v=20261213-3',
+  '/assets/app.js?v=20261213-3',
   '/assets/landing-munnar.webp',
   '/assets/keyboard-submit.js?v=20261212',
   '/assets/offline-vault.js?v=20261212',

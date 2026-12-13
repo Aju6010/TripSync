@@ -97,8 +97,15 @@
 }
 
 .travel-hero h1 span { display: inline-block; }
-.travel-hero p { max-width: 515px; margin: 12px 0 17px; font-size: clamp(14px, 2vw, 18px); line-height: 1.55; }
+.travel-hero-inner > p, .ai-auth-inner > p { max-width: 515px; margin: 12px 0 17px; font-size: clamp(14px, 2vw, 18px); line-height: 1.55; }
 .travel-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; position: relative; z-index: 2; }
+
+.ai-auth { display: flex; min-height: 100vh; min-height: 100svh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); flex-direction: column; background: var(--travel-coral); }
+.ai-auth .travel-nav { gap: 12px; }
+.ai-auth .travel-hero { background: var(--travel-red-grid) var(--travel-coral); flex: 1; }
+.ai-auth-inner { display: grid; justify-items: center; padding-block: clamp(26px, 5vw, 58px); text-align: center; }
+.ai-auth .travel-hero h1 { font-size: clamp(40px, 6vw, 76px); }
+.ai-auth-inner .auth-form-wrap { margin-top: 8px; text-align: left; }
 
 .travel-sticker {
   position: absolute;
@@ -250,6 +257,8 @@
 }
 
 @media (max-width: 505px) {
+  .ai-auth .travel-brand { gap: 4px; font-size: 23px; }
+  .ai-auth .travel-nav .travel-button { padding-inline: 12px; font-size: 12px; }
   .travel-sticker-map, .travel-sticker-plane { display: none; }
   .travel-hero h1 { text-shadow: 2px 3px 0 #ffe3ce; }
   .travel-hero-postcard figcaption { font-size: 11px; }

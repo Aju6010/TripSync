@@ -22,7 +22,7 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The API reference is at `/d
 
 ### Enable model-ranked suggestions
 
-From the project root, run `python scripts/setup_place_model.py` once after installing `backend/requirements.txt`. It verifies and saves the pinned [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model under `backend/data/place-model`. No API key is required. Start or restart the API, open **AI Place Agents & Concierge**, and try “Recommend places for a coffee tasting and plantation walk in Coorg.” The results identify whether MiniLM or catalogue rules ranked them.
+From the project root, run `python scripts/setup_place_model.py` once after installing `backend/requirements.txt`. It verifies and saves the pinned [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model under `backend/data/place-model`. No API key is required. Start or restart the API, open **Plan with AI**, and try “Recommend places for a coffee tasting and plantation walk in Coorg.” The results identify whether MiniLM or catalogue rules ranked them.
 
 MiniLM compares the prompt with descriptions and other published place facts on the server. Eligibility filters for stays are applied before ranking, and the scores are fit indicators rather than ratings or availability. An optional configured LLM can explain or arrange the catalogue matches; it does not assign the displayed scores. For Docker Compose, run the same setup command on the host before starting the stack. Other deployments can provision the same verified files at `PLACE_MODEL_DIR`. Set `PLACE_MODEL_ENABLED=false` to use catalogue rules only.
 
